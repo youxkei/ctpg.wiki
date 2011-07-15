@@ -2,4 +2,4 @@
 
 [[日本語|home-j]]
 
-[[English|hoge-e]]
+[[English|home-e]]
