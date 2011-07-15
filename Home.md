@@ -1,5 +1,5 @@
 # Language selection
 
-[[日本語][日本語のホーム]]
+[日本語]()
 
-[[English][English Home]]
+[[English]][[English Home]]
