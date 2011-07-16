@@ -88,6 +88,6 @@ dpegの構文を簡単に説明すると、
     }
 
 ## dmd v2.054でコンパイルできない。
-[Issue 6306](http://d.puremagic.com/issues/show_bug.cgi?id=6306)のせいで、dmd v2.054でコンパイルができません。
+[Issue 6306](http://d.puremagic.com/issues/show_bug.cgi?id=6306)が原因です。
 
 そのため、dmd v5.052でコンパイルしています。
