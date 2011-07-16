@@ -1,7 +1,11 @@
 # dpeg
-dpegは、D言語で動作する、字句解析や構文解析を行う関数を生成するユーザ定義リテラルです。
+dpegは、字句解析や構文解析を行い、任意の変換を行う関数を生成することが出来るユーザ定義リテラルです。
 
-生成された関数は文字列に対して再帰下降構文解析をする関数になります。
+D言語で動作します。
+
+字句解析や構文解析は再帰下降構文解析によって行われます。
+
+そのため、左再帰には対応していません。
 
 # 構文
 dpegの構文を簡単に説明すると、
@@ -24,3 +28,50 @@ dpegの構文を簡単に説明すると、
 
 記述した場所に生成された関数がmixinされます。
 
+# 簡単な例
+いくつか簡単なdpegの例を紹介します。
+## 自然数の四則演算式を計算する。
+    import std.typecons;
+    import youkei.dpeg;
+    mixin dpeg!q{
+        int addExp = mulExp (("+" / "-")  addExp)? >> (int lhs, Option!(Tuple!(string, int)) rhs){
+            if(rhs.some){
+                final switch(rhs.value[0]){
+                    case "+":
+                        return lhs + rhs.value[1];
+                    case "-":
+                        return lhs - rhs.value[1];
+                }
+            }else{
+                return lhs;
+            }
+        };
+    
+        int mulExp = primary (("*" / "/")  mulExp)? >> (int lhs, Option!(Tuple!(string, int)) rhs){
+            if(rhs.some){
+                final switch(rhs.value[0]){
+                    case "*":
+                        return lhs * rhs.value[1];
+                    case "/":
+                        return lhs / rhs.value[1];
+                }
+            }else{
+                return lhs;
+            }
+        };
+    
+        int primary = ^"(" addExp ^")" / num;
+    
+        int num = [0-9]+ >> (string[] nums){
+            int result;
+            foreach(i, num;nums){
+                result = result * 10 + (num[0] - '0');
+            }
+            return result;
+        };
+    };
+    
+    unittest{
+        assert(addExp("5*8+3*20").value == 100);
+        assert(addExp("5*(8+3)*20").value == 1100);
+    }
