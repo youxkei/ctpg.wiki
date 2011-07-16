@@ -15,6 +15,7 @@ dpegの構文を簡単に説明すると、
 # 使い方
 基本的に、
 
+    import youkei.dpeg;
     mixin dpeg!q{
         /* ここにdpegを書く /*
     };
