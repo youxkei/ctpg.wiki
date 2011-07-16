@@ -33,6 +33,7 @@ dpegの構文を簡単に説明すると、
 ## 自然数の四則演算式を計算する。
     import std.typecons;
     import youkei.dpeg;
+
     mixin dpeg!q{
         int addExp = mulExp (("+" / "-")  addExp)? >> (int lhs, Option!(Tuple!(string, int)) rhs){
             if(rhs.some){
