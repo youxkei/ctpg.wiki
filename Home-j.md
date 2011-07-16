@@ -86,3 +86,8 @@ dpegの構文を簡単に説明すると、
             string str = "(";
             return 0;
     }
+
+## dmd v2.054でコンパイルできない。
+[Issue 6306](http://d.puremagic.com/issues/show_bug.cgi?id=6306)のせいで、dmd v2.054でコンパイルができません。
+
+そのため、dmd v5.052でコンパイルしています。
