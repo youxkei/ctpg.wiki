@@ -81,12 +81,12 @@ dpegの構文を簡単に説明すると、
 ## 閉じられていない括弧やとげ括弧や角形括弧があると生成に失敗する。
 下のようなコードは、生成に失敗します。
 
-    mixin dpeg!q{
-        int foo = ^@a >> {
-            string str = "(";
-            return 0;
-        };
-    };
+&#x0009;mixin dpeg!q{
+&#x0009;&#x0009;int foo = ^@a >> {
+&#x0009;&#x0009;&#x0009;string str = "(";
+&#x0009;&#x0009;&#x0009;return 0;
+&#x0009;&#x0009;};
+&#x0009;};
 
 ## dmd v2.054でコンパイルできない。
 [Issue 6306](http://d.puremagic.com/issues/show_bug.cgi?id=6306)が原因です。
