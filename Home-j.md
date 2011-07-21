@@ -85,7 +85,8 @@ dpegの構文を簡単に説明すると、
         int foo = ^@a >> {
             string str = "(";
             return 0;
-    }
+        };
+    };
 
 ## dmd v2.054でコンパイルできない。
 [Issue 6306](http://d.puremagic.com/issues/show_bug.cgi?id=6306)が原因です。
