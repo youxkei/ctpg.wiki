@@ -16,7 +16,7 @@ Like ctpg,
 * [C++](http://en.wikipedia.org/wiki/C%2B%2B)'s Boost.Spirit
 * [Scala](http://en.wikipedia.org/wiki/Scala_%28programming_language%29)'s Parser Combinator
 
-are generator of recursive descent parser.
+are generators of recursive descent parser.
 
 ### Difference between ctpg and Boost.Spirit
 Like ctpg, Boost.Spirit doesn't generate parser at run-time and can convert the result of parsing.
