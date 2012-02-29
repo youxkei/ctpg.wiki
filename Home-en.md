@@ -49,10 +49,24 @@ import ctpg;
 ```
 mixin(generateParsers(`
     /* write DSL here */
+    string hello = "hello" \ss "world" >> (string s1, string s2){ return s1 ~ " " ~ s2 ~ "!!"; };
 `);
 ```
 
-* Notice: Don't arrange above code or a line in a error message passed by ctpg become wrong.
+* Notice: Don't insert a newline before the beginning of string literal or a line in a error message passed by ctpg become wrong.
+
+* Use the generated parser.
+
+```
+void main(){
+    assert(parse!hello("hello \t\t world") == "hello world!!");
+    try{
+        parse!hello("hello \t\t worrld");
+    }catch(Exception ex){
+        assert(ex.msg = `1: 10: error "world" is needed`);
+    }
+}
+```
 
 # Syntax of DSL
 Please see [[Syntax]].
