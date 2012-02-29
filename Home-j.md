@@ -1,8 +1,36 @@
-# ctpgとは
+# ctpgについて
 ctpgは、D言語でコンパイル時にパーサを生成する事ができるライブラリです。
 
 # ctpgの特徴
 * [PEG](http://ja.wikipedia.org/wiki/解析表現文法)をすこし改良・変更した[DSL](http://ja.wikipedia.org/wiki/ドメイン固有言語)からパーサを生成します。（DSLの名前はまだ決まってないので、単にDSLと呼びます。）
 * 生成されたパーサは、コンパイル時、実行時どちらでも動作します。
-* 字句解析と構文解析が同時に行われます。別々に実行する必要がありません。
+* 生成されたパーサは[再帰下降パーサ](http://ja.wikipedia.org/wiki/再帰下降構文解析)を行います。
+* そのため、字句解析と構文解析が同時に行われます。別々に実行する必要がありません。
 * パースした結果を逐一変換することができます。
+* コンパイル時に動作するので、あらたなDSLを作る際に役立ちます。
+
+# Parser CombinatorやBoost.Spiritとの比較
+ctpgと同様に、
+
+* [C++](http://ja.wikipedia.org/wiki/C%2B%2B)のBoost.Spirit
+* [Scala](http://ja.wikipedia.org/wiki/Scala)のParser Combinator
+
+が再帰下降パーサを生成するパーサジェネレータとして知られています。
+
+## ctpgとBoost.Spiritの違い
+Boost.Spiritはctpgと同様に、実行時にパーサを生成する必要がありません。
+
+しかし、Boost.Spiritで書かれたパーサはとても汚く、お世辞にも直感的とは言いづらいと思われます。
+
+ctpgは、PEGに似たDSLを用意し、それを通してコンパイル時にパーサを生成するため、とても直感的です。
+
+ctpgを使うとコンパイル時間は通常より遅くなりますが、それでもdmdのコンパイルは十分高速です。
+
+更に重要なことに、ctpgに生成されたパーサはコンパイル時に実行可能ですが、Boost.Spiritはそうではありません。
+
+## ctpgとParser Combinatorの違い
+ctpgとParser Combinatorの最大の違いは、生成される段階でしょう。
+
+Parser Combinatorは実行時に、関数が呼び出されるたびごとに生成されます。
+
+ctpgではコンパイル時に一度生成するだけ良く、コンパイル時にも実行時にも最生成する必要がありません。
