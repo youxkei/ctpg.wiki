@@ -2,7 +2,7 @@
 ctpg is a library which can generate a parser at compile-time in D programming language.
 
 # Features
-* This library generate a parser from [DSL](http://en.wikipedia.org/wiki/Domain-specific_language) which is made from [PEG](http://en.wikipedia.org/wiki/Parsing_expression_grammar).
+* This library generates a parser from [DSL](http://en.wikipedia.org/wiki/Domain-specific_language) which is made from [PEG](http://en.wikipedia.org/wiki/Parsing_expression_grammar).
 * A generated parser by ctpg works at both run-time and compile-time.
 * It is a [recursive descent parser](http://en.wikipedia.org/wiki/Recursive_descent_parser).
 * Hence it does lexical analysis and parsing at a time. No need to do separately.
@@ -20,4 +20,17 @@ are know as generator of recursive descent parser.
 ## Difference between ctpg and Boost.Spirit
 Like ctpg, Boost.Spirit doesn't generate parser at run-time.
 
-But, A source code which is written by using Boost.Spirit is, I think, so ugly and not intuitive.
+But, a source code which is written by using Boost.Spirit is, I think, so ugly and not intuitive.
+
+The way of ctpg is different. Since ctpg generates a parser from DSL made from PEG, a source code using ctpg is intuitive and easy to read.
+
+Certainly using ctpg makes compilation time of dmd slow, but it is still fast.
+
+Importantly, ctpg's parser can work at compile-time, but Boost.Spirit's cannot.
+
+## Difference between ctpg and Parser Combinator
+The most important difference is the process in which a parser is generated.
+
+Parser Combinator generates a parser at run-time whenever the parser is called.
+
+But ctpg generates a parser once at compile-time and regenerate is not needed.
