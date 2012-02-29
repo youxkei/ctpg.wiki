@@ -34,3 +34,24 @@ The most important difference is the process in which a parser is generated.
 Parser Combinator generates a parser at run-time whenever the parser is called.
 
 But ctpg generates a parser once at compile-time and regenerate is not needed.
+
+# How to use
+* Appropriately prepare ctpg.
+* Import ctpg.
+
+```
+import ctpg;
+```
+
+* Write code as following.
+
+```
+mixin(generateParsers(`
+    /* write DSL here */
+`);
+```
+
+* Notice: Don't arrange above code or a line in a error message passed by ctpg become wrong.
+
+# Syntax of DSL
+Please see [[Syntax]].
