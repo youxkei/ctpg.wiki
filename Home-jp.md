@@ -58,7 +58,6 @@ mixin(generateParsers(`
 ```d
 mixin(generateParsers(
 ` // NG
-    /* write DSL here */
 `);
 ```
 
