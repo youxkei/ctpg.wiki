@@ -10,7 +10,7 @@
 * It can convert the result of parsing point by point.
 * Since it works at compile-time, it helps you to create a new DSL.
 
-# Comparison with Boost.Spirit and Parser Combinator
+# Comparison of ctpg with Boost.Spirit and Parser Combinator
 Like ctpg,
 
 * [C++](http://en.wikipedia.org/wiki/C%2B%2B)'s Boost.Spirit
@@ -36,7 +36,7 @@ Parser Combinator generates a parser at run-time whenever the parser is called.
 
 But ctpg generates a parser once at compile-time and regenerate is not needed.
 
-# How to use
+# How to use ctpg
 * Appropriately prepare ctpg.
 * Import ctpg.
 
