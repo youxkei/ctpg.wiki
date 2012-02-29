@@ -4,6 +4,7 @@ ctpgは、D言語でコンパイル時にパーサを生成する事ができる
 # ctpgの特徴
 * [PEG](http://ja.wikipedia.org/wiki/解析表現文法)をすこし改良・変更した[DSL](http://ja.wikipedia.org/wiki/ドメイン固有言語)からパーサを生成します。（DSLの名前はまだ決まってないので、単にDSLと呼びます。）
 * 生成されたパーサは、コンパイル時、実行時どちらでも動作します。
+* 生成されたパーサはstring, wstring, dstringと要素の型がchar, wchar, dcharのForwardRangeを入力として受け付けます。
 * ctpgは[再帰下降パーサ](http://ja.wikipedia.org/wiki/再帰下降構文解析)を生成します。
 * そのため、字句解析と構文解析が同時に行われます。別々に実行する必要がありません。
 * パースした結果を逐一変換することができます。
