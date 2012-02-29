@@ -1,0 +1,24 @@
+# About ctpg
+ctpg is a library which can generate a parser at compile-time in D programming language.
+
+# Features
+* This library generate a parser from [DSL](http://en.wikipedia.org/wiki/Domain-specific_language) which is made from [PEG](http://en.wikipedia.org/wiki/Parsing_expression_grammar).
+* A generated parser by ctpg works at both run-time and compile-time.
+* It is a [recursive descent parser](http://en.wikipedia.org/wiki/Recursive_descent_parser).
+* Hence it does lexical analysis and parsing at a time. No need to do separately.
+* It can convert the result of parsing point by point.
+* Since it works at compile-time, it helps you to create a new DSL.
+
+# Comparison with Boost.Spirit and Parser Combinator
+Like ctpg,
+
+* [C++](http://en.wikipedia.org/wiki/C%2B%2B)'s Boost.Spirit
+* [Scala](http://en.wikipedia.org/wiki/Scala_(programming_language))'s Parser Combinator
+
+are know as generator of recursive descent parser.
+
+## Difference between ctpg and Boost.Spirit
+Like ctpg, Boost.Spirit doesn't generate parser at run-time.
+
+But, A source code which is written by using Boost.Spirit is, I think, so ugly and not intuitive.
+
