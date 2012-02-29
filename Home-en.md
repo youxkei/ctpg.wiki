@@ -18,7 +18,7 @@ Like ctpg,
 
 are know as generator of recursive descent parser.
 
-## Difference between ctpg and Boost.Spirit
+### Difference between ctpg and Boost.Spirit
 Like ctpg, Boost.Spirit doesn't generate parser at run-time.
 
 But, a source code which is written by using Boost.Spirit is, I think, so ugly and not intuitive.
@@ -29,7 +29,7 @@ Certainly using ctpg makes compilation time of dmd slow, but it is still fast.
 
 Importantly, ctpg's parser can work at compile-time, but Boost.Spirit's cannot.
 
-## Difference between ctpg and Parser Combinator
+### Difference between ctpg and Parser Combinator
 The most important difference is the process in which a parser is generated.
 
 Parser Combinator generates a parser at run-time whenever the parser is called.
