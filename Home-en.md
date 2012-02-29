@@ -19,7 +19,7 @@ Like ctpg,
 are know as generator of recursive descent parser.
 
 ### Difference between ctpg and Boost.Spirit
-Like ctpg, Boost.Spirit doesn't generate parser at run-time and can convert result of parsing.
+Like ctpg, Boost.Spirit doesn't generate parser at run-time and can convert the result of parsing.
 
 But, a source code which is written by using Boost.Spirit is, I think, so ugly and not intuitive.
 
