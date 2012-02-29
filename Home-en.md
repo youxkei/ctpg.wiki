@@ -4,6 +4,7 @@
 # Features
 * This library generates a parser from [DSL](http://en.wikipedia.org/wiki/Domain-specific_language) which is made from [PEG](http://en.wikipedia.org/wiki/Parsing_expression_grammar).
 * A generated parser by ctpg works at both run-time and compile-time.
+* It accepts string, wstring, dstring and ForwardRange whose element type is char, wchar or dchar as input.
 * It is a [recursive descent parser](http://en.wikipedia.org/wiki/Recursive_descent_parser).
 * Hence it does lexical analysis and parsing at a time. No need to do separately.
 * It can convert the result of parsing point by point.
