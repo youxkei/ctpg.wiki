@@ -49,10 +49,31 @@ import ctpg;
 ```d
 mixin(generateParsers(`
     /* write DSL here */
+    string hello = "hello" \ss "world" >> (string s1, string s2){ return s1 ~ " " ~ s2 ~ "!!"; };
 `);
 ```
 
-* 注意：上記の書き方を崩さないでください。エラー表示の際の行数が乱れます。
+* 注意：文字列リテラルの前に改行を入れないでください。ctpgが吐くエラーの行数が乱れます。
+
+```d
+mixin(generateParsers(
+` // NG
+    /* write DSL here */
+`);
+```
+
+* 生成したパーサを使います。
+
+```d
+void main(){
+    assert(parse!hello("hello \t\t world") == "hello world!!");
+    try{
+        parse!hello("hello \t\t worrld");
+    }catch(Exception ex){
+        assert(ex.msg = `1: 10: error "world" is needed`);
+    }
+}
+```
 
 # DSLの文法
 [[文法]]を参照してください。
