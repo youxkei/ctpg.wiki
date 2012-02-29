@@ -16,7 +16,7 @@ ctpgと同様に、
 * [C++](http://ja.wikipedia.org/wiki/C%2B%2B)のBoost.Spirit
 * [Scala](http://ja.wikipedia.org/wiki/Scala)のParser Combinator
 
-が再帰下降パーサを生成するパーサジェネレータとして知られています。
+は再帰下降パーサを生成するパーサジェネレータです。
 
 ### ctpgとBoost.Spiritの違い
 Boost.Spiritはctpgと同様に、実行時にパーサを生成する必要がありませし、パース結果を変換することもできます。
