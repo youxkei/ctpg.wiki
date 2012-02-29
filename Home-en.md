@@ -13,7 +13,7 @@ ctpg is a library which can generate a parser at compile-time in D programming l
 Like ctpg,
 
 * [C++](http://en.wikipedia.org/wiki/C%2B%2B)'s Boost.Spirit
-* [Scala]("http://en.wikipedia.org/wiki/Scala_(programming_language)")'s Parser Combinator
+* [Scala]( http://en.wikipedia.org/wiki/Scala_(programming_language) )'s Parser Combinator
 
 are know as generator of recursive descent parser.
 
