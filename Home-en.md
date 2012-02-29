@@ -25,7 +25,7 @@ But, a source code which is written by using Boost.Spirit is, I think, so ugly a
 
 The way of ctpg is different. Since ctpg generates a parser from DSL made from PEG, a source code using ctpg is intuitive and easy to read.
 
-Certainly using ctpg makes compilation time of dmd slow, but it is still fast.
+Certainly using ctpg makes compilation of dmd slow, but it is still fast.
 
 Importantly, ctpg's parser can work at compile-time, but Boost.Spirit's cannot.
 
