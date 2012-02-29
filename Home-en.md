@@ -1,5 +1,5 @@
 # About ctpg
-"ctpg" is a library which can generate a parser at compile-time in D programming language.
+_**ctpg**_ is a library which can generate a parser at compile-time in D programming language.
 
 # Features
 * This library generates a parser from [DSL](http://en.wikipedia.org/wiki/Domain-specific_language) which is made from [PEG](http://en.wikipedia.org/wiki/Parsing_expression_grammar).
