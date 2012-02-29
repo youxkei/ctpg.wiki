@@ -18,7 +18,7 @@ ctpgと同様に、
 
 が再帰下降パーサを生成するパーサジェネレータとして知られています。
 
-## ctpgとBoost.Spiritの違い
+### ctpgとBoost.Spiritの違い
 Boost.Spiritはctpgと同様に、実行時にパーサを生成する必要がありません。
 
 しかし、Boost.Spiritで書かれたパーサはとても汚く、お世辞にも直感的とは言いづらいと思われます。
@@ -29,7 +29,7 @@ ctpgを使うとコンパイル時間は通常より遅くなりますが、そ�
 
 更に重要なことに、ctpgに生成されたパーサはコンパイル時に実行可能ですが、Boost.Spiritはそうではありません。
 
-## ctpgとParser Combinatorの違い
+### ctpgとParser Combinatorの違い
 ctpgとParser Combinatorの最大の違いは、生成される段階だと思われます。
 
 Parser Combinatorは実行時に、関数が呼び出されるたびごとに生成されます。
