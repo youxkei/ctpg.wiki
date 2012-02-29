@@ -40,24 +40,31 @@ But ctpg generates a parser once at compile-time and regenerate is not needed.
 * Appropriately prepare ctpg.
 * Import ctpg.
 
-```
+```d
 import ctpg;
 ```
 
 * Write code as following.
 
-```
+```d
 mixin(generateParsers(`
     /* write DSL here */
     string hello = "hello" \ss "world" >> (string s1, string s2){ return s1 ~ " " ~ s2 ~ "!!"; };
 `);
 ```
 
-* Notice: Don't insert a newline before the beginning of string literal or a line in a error message passed by ctpg become wrong.
+* Notice: Don't insert a newline before the beginning of string literal, or a line in a error message passed by ctpg become wrong.
+
+```d
+mixin(generateParsers(
+` // NG
+    /* write DSL here */
+`);
+```
 
 * Use the generated parser.
 
-```
+```d
 void main(){
     assert(parse!hello("hello \t\t world") == "hello world!!");
     try{
