@@ -18,7 +18,7 @@ Like ctpg,
 
 are generators of recursive descent parser.
 
-### Difference between ctpg and Boost.Spirit
+### Difference between ctpg and boost::spirit::qi
 Like ctpg, boost::spirit::qi doesn't generate parser at run-time and can convert the result of parsing.
 
 But, a source code which is written by using boost::spirit::qi is, I think, so ugly and not intuitive.
