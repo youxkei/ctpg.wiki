@@ -10,7 +10,7 @@ ctpgは、D言語でコンパイル時にパーサを生成する事ができる
 * パースした結果を逐一変換することができます。
 * コンパイル時に動作するので、あらたなDSLを作る際に役立ちます。
 
-# Parser CombinatorやBoost.Spiritとの比較
+# Parser Combinatorやboost::spirit::qiとの比較
 ctpgと同様に、
 
 * [C++](http://ja.wikipedia.org/wiki/C%2B%2B)のboost::spirit::qi
