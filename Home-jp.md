@@ -50,7 +50,7 @@ import ctpg;
 mixin(generateParsers(q{
     /* write DSL here */
     string hello = "hello" ss "world" >> (string s1, string s2){ return s1 ~ " " ~ s2 ~ "!!"; };
-});
+}));
 ```
 
 * 注意：文字列リテラルの前に改行を入れないでください。ctpgが吐くエラーの行数が乱れます。
@@ -58,7 +58,7 @@ mixin(generateParsers(q{
 ```d
 mixin(generateParsers(
 q{ // NG
-});
+}));
 ```
 
 * 生成したパーサを使います。
