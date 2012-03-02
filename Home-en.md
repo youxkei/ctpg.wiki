@@ -10,24 +10,24 @@ _**ctpg**_ is a library which can generate a parser at compile-time in D program
 * It can convert the result of parsing point by point.
 * Since it works at compile-time, it helps you to create a new DSL.
 
-# Comparison of ctpg with Boost.Spirit and Parser Combinator
+# Comparison of ctpg with boost::spirit::qi and Parser Combinator
 Like ctpg,
 
-* [C++](http://en.wikipedia.org/wiki/C%2B%2B)'s Boost.Spirit
+* [C++](http://en.wikipedia.org/wiki/C%2B%2B)'s boost::spirit::qi
 * [Scala](http://en.wikipedia.org/wiki/Scala_%28programming_language%29)'s Parser Combinator
 
 are generators of recursive descent parser.
 
 ### Difference between ctpg and Boost.Spirit
-Like ctpg, Boost.Spirit doesn't generate parser at run-time and can convert the result of parsing.
+Like ctpg, boost::spirit::qi doesn't generate parser at run-time and can convert the result of parsing.
 
-But, a source code which is written by using Boost.Spirit is, I think, so ugly and not intuitive.
+But, a source code which is written by using boost::spirit::qi is, I think, so ugly and not intuitive.
 
 The way of ctpg is different. Since ctpg generates a parser from DSL made from PEG, a source code using ctpg is intuitive and easy to read.
 
 Certainly using ctpg makes compilation of dmd slow, but it is still fast.
 
-Importantly, ctpg's parser can work at compile-time, but Boost.Spirit's cannot.
+Importantly, ctpg's parser can work at compile-time, but boost::spirit::qi's cannot.
 
 ### Difference between ctpg and Parser Combinator
 The most important difference is the process in which a parser is generated.
@@ -47,18 +47,18 @@ import ctpg;
 * Write code as following.
 
 ```d
-mixin(generateParsers(`
+mixin(generateParsers(q{
     /* write DSL here */
-    string hello = "hello" \ss "world" >> (string s1, string s2){ return s1 ~ " " ~ s2 ~ "!!"; };
-`);
+    string hello = "hello" ss "world" >> (string s1, string s2){ return s1 ~ " " ~ s2 ~ "!!"; };
+}));
 ```
 
 * Notice: Don't insert a newline before the beginning of string literal, or a line in a error message passed by ctpg become wrong.
 
 ```d
 mixin(generateParsers(
-` // NG
-`);
+q{ // NG
+}));
 ```
 
 * Use the generated parser.
