@@ -17,7 +17,7 @@ definition
 ```
 
 == 関連項目 ==
-[]
+[[#wiki-definition]]
 
 = definition =
 == PEG ==
