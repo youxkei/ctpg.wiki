@@ -1,15 +1,14 @@
-# 文法
 DSLの文法です。PEGで示されています。ただし、DSLに合わせるためPEGの!は^で表されています。
 
 DSLはここで示されているPEGの通りに構文解析され、D言語のソースコードが生成されます。
 
-## root
-### PEG
+= root =
+== PEG ==
 ```d
 root <- definition*
 ```
 
-### 生成されるソースコード
+== 生成されるソースコード ==
 ```d
 definition
 definition
@@ -17,8 +16,8 @@ definition
 ...
 ```
 
-## definition
-### PEG
+= definition =
+== PEG ==
 ```d
 definition <- typeName ident "=" choiceExp ";"
 typeName   <- [a-zA-Z_] ( [0-9a-zA-Z_,!] / arch / squareArch )*
@@ -27,7 +26,7 @@ arch       <- "(" ( ^")" ( stringLit / any ) )* ")"
 squareArch <- "[" ( ^"]" ( stringLit / any ) )* "]"
 ```
 
-### 生成されるソースコード
+== 生成されるソースコード ==
 ```d
 template ident{
     alias typeName ResultType;
@@ -37,237 +36,238 @@ template ident{
 }
 ```
 
-### その他
+== その他 ==
 ```d
 is(ParserType!choiceExp : typeName)
 ```
 
 がtrueである必要があります。
 
-## choiceExp
-### PEG
+= choiceExp =
+== PEG ==
 ```d
 choiceExp <- convExp ( "/" convExp )*
 ```
 
-### 生成されるソースコード
-##### convExpが複数ある場合
+== 生成されるソースコード ==
+=== convExpが複数ある場合 ===
 ```d
 combinateChoice!(convExp, convExp, ...)
 ```
-##### convExpがひとつしかない場合
+=== convExpがひとつしかない場合 ===
 ```d
 convExp
 ```
 
-## convExp
-### PEG
+= convExp =
+== PEG ==
 ```d
 convExp <- seqExp ( ">>" func )*
 func    <- ( arch? brace ) / typeName
 brace   <- "{" ( ^"}" ( stringLit / any ) )* "}"
 ```
 
-### 生成されるソースコード
-##### funcがひとつ以上ある場合
+== 生成されるソースコード ==
+=== funcがひとつ以上ある場合 ===
 ```d
 combinateConvert!(seqExp, func, func, ...)
 ```
 
-##### funcがひとつもない場合
+=== funcがひとつもない場合 ===
 ```d
 seqExp
 ```
 
-### その他
+== その他 ==
 funcには、
 
-- D言語のデリゲートリテラル（delegateやfunctionや型を括弧の前につけることは出来ません。括弧は省略できます。）
-- 関数名（テンプレート関数名は書けません。）
+* D言語のデリゲートリテラル（delegateやfunctionや型を括弧の前につけることは出来ません。括弧は省略できます。）
+* 関数名（テンプレート関数名は書けません。）
 
 を書くことができます。
 
-## seqExp
-### PEG
+= seqExp =
+== PEG ==
 ```d
 seqExp <- optionExp+
 ```
 
-### 生成されるソースコード
-##### optionExpがふたつ以上ある場合
+== 生成されるソースコード ==
+=== optionExpがふたつ以上ある場合 ===
 ```d
 combinateSequence!(optionExp, optionExp, ...)
 ```
 
-##### optionExpがひとつしかない場合
+=== optionExpがひとつしかない場合 ===
 ```d
 optionExp
 ```
 
-## optionExp
-### PEG
+= optionExp =
+== PEG ==
 ```d
 optionExp <- postExp "?"?
 ```
 
-### 生成されるソースコード
-##### ?がある場合
+== 生成されるソースコード ==
+=== ?がある場合 ===
 ```d
 combinateOption!(postExp)
 ```
 
-##### ?がない場合
+=== ?がない場合 ===
 ```d
 postExp
 ```
 
-## postExp
-### PEG
+= postExp =
+== PEG ==
 ```d
 postExp <- preExp op1?
 op1      <- "*" / "+"
 ```
 
-### 生成されるソースコード
-##### op1が*の場合
+== 生成されるソースコード ==
+=== op1が*の場合 ===
 ```d
 combinateMore0!(preExp)
 ```
 
-##### op1が+の場合
+=== op1が+の場合 ===
 ```d
 combinateMore1!(preExp)
 ```
 
-##### op1がない場合
+=== op1がない場合 ===
 ```d
 preExp
 ```
 
-## preExp
-### PEG
+= preExp =
+== PEG ==
 ```d
 preExp <- op2? primaryExp
 op2    <- "&" / "^" / "!"
 ```
 
-### 生成されるソースコード
-##### op2が&の場合
+== 生成されるソースコード ==
+=== op2が&の場合 ===
 ```d
 combinateAnd!(primaryExp)
 ```
 
-##### op2が^の場合
+=== op2が^の場合 ===
 ```d
 combinateNot!(primaryExp)
 ```
 
-##### op2が!の場合
+=== op2が!の場合 ===
 ```d
 combinateNone!(primaryExp)
 ```
 
-##### op2がない場合
+=== op2がない場合===
 ```d
 primaryExp
 ```
 
-## primaryExp
-### PEG
+= primaryExp =
+== PEG ==
 ```d
 primaryExp  <- "s(" choiceExp ")" / "(" choiceExp ")" / literal
 ```
 
-### 生成されるソースコード
-##### "s(" choiceExp ")"の場合
+== 生成されるソースコード ==
+=== "s(" choiceExp ")"の場合 ===
 ```d
 combinateString!(choiceExp)
 ```
 
-##### "(" choiceExp ")"の場合
+=== "(" choiceExp ")"の場合 ===
 ```d
 choiceExp
 ```
 
-##### literalの場合
+=== literalの場合 ===
 ```d
 literal
 ```
 
-## literal
-### PEG
+= literal =
+== PEG ==
 ```d
 literal <- rangeLit / stringLit / eofLit
 ```
 
-### 生成されるソースコード
-##### rangeLitの場合
+== 生成されるソースコード ==
+=== rangeLitの場合 ===
 ```d
 rangeLit
 ```
 
-##### stringLitの場合
+=== stringLitの場合 ===
 ```d
 stringLit
 ```
 
-##### eofLitの場合
+=== eofLitの場合 ===
 ```d
 eofLit
 ```
 
-## stringLit
-### PEG
+= stringLit =
+== PEG ==
 ```d
-stringLit <- "\"" inside "\""
-inside    <- ( ^"\"" ( escapeSequence / any ) )*
+stringLit <- "\\"" inside "\\""
+inside    <- ( ^"\\"" ( escapeSequence / any ) )*
 ```
 
-### 生成されるソースコード
+== 生成されるソースコード ==
 ```d
 parseString!("inside")
 ```
 
-## rangeLit
-### PEG
+= rangeLit =
+== PEG ==
 ```d
 rangeLit <- "[" rangeLitInside+ "]"
 ```
 
-### 生成されるソースコード
-##### RangeLitInsideが二つ以上ある場合
+== 生成されるソースコード ==
+=== RangeLitInsideが二つ以上ある場合 ===
 ```d
 combinateChoice!(rangeLitInside, rangeLitInside, ...)
 ```
 
-##### RangeLitInsideが一つしかない場合
+=== RangeLitInsideが一つしかない場合 ===
 ```d
 rangeLitInside
 ```
 
-## rangeLitInside
-### PEG
+= rangeLitInside =
+== PEG ==
 ```d
 rangeLitInside <- ^"]" ( any "-" any / any )
 ```
 
-### 生成されるソースコード
-##### any "-" anyの場合
+== 生成されるソースコード ==
+=== any "-" anyの場合 ===
 ```d
 parseCharRange!('any', 'any')
 ```
 
-##### anyの場合
+=== anyの場合 ===
 ```d
 parseString!("any")
+```
 
-## eofLit
-### PEG
+= eofLit =
+== PEG ==
 ```d
 eofLit <- "$"
 ```
 
-### 生成されるソースコード
+== 生成されるソースコード ==
 ```d
 parseEOF
 ```
