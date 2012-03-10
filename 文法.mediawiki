@@ -17,7 +17,7 @@ definition
 ```
 
 == 関連項目 ==
-[[#wiki-definition]]
+[[文法#wiki-definition|definition]]
 
 = definition =
 == PEG ==
@@ -45,6 +45,9 @@ is(ParserType!choiceExp : typeName)
 ```
 
 がtrueである必要があります。
+
+== 関連項目 ==
+[[ParserとCombinator#Parserの定義|Parser]]
 
 = choiceExp =
 == PEG ==
