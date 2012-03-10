@@ -47,7 +47,7 @@ is(ParserType!choiceExp : typeName)
 がtrueである必要があります。
 
 == 関連項目 ==
-[[ParserとCombinator#Parserの定義|Parser]]
+[[ParserとCombinator#Parserの定義|Parser]], 
 
 = choiceExp =
 == PEG ==
