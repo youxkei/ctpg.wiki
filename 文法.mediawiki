@@ -25,13 +25,13 @@ definition
 definition <- typeName ident "=" choiceExp ";"
 typeName   <- [a-zA-Z_] ( [0-9a-zA-Z_,!] / arch / squareArch )*
 ident      <- [a-zA-Z_] [0-9a-zA-Z_]*
-arch       <- "(" ( ^")" ( stringLit / any ) )* ")"
-squareArch <- "[" ( ^"]" ( stringLit / any ) )* "]"
+arch       <- "(" ( ^")" ( strLit_p / any ) )* ")"
+squareArch <- "[" ( ^"]" ( strLit_p / any ) )* "]"
 ```
 
 == 生成されるソースコード ==
 ```d
-template ident{
+template ident(){
     alias typeName ResultType;
     Result!(Range, ResultType) parse(Range)(Positional!Range input, ref memo_t memo){
         return choiceExp.parse(input, memo);
@@ -47,7 +47,7 @@ is(ParserType!choiceExp : typeName)
 がtrueである必要があります。
 
 == 関連項目 ==
-[[ParserとCombinator#Parserの定義|Parser]], 
+[[ParserとCombinator#wiki-Parserとは|Parser]], [[ParserとCombinator#wiki-parseAnyChar|parseAnyChar]], [[ParserとCombinator#wiki-strLit_p|strLit_p]], [[文法#wiki-choiceExp|choiceExp]]
 
 = choiceExp =
 == PEG ==
@@ -60,10 +60,14 @@ choiceExp <- convExp ( "/" convExp )*
 ```d
 combinateChoice!(convExp, convExp, ...)
 ```
+
 === convExpがひとつしかない場合 ===
 ```d
 convExp
 ```
+
+== 関連項目 ==
+[[ParserとCombinator#wiki-combinateChoice|combinateChoice]], [[文法#wiki-convExp|convExp]]
 
 = convExp =
 == PEG ==
@@ -91,6 +95,9 @@ funcには、
 * 関数名（テンプレート関数名は書けません。）
 
 を書くことができます。
+
+== 関連項目 ==
+[[ParserCombinator#wiki-combinateConvert|combinateConvert]], [[文法#wiki-seqExp|seqExp]]
 
 = seqExp =
 == PEG ==
