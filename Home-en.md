@@ -9,6 +9,7 @@ _**ctpg**_ is a library which can generate a parser at compile-time in D program
 * Hence it does lexical analysis and parsing at a time. No need to do it separately.
 * It can convert the result of parsing point by point.
 * Since it works at compile-time, it helps you to create a new DSL.
+* Meaningful error messages with correct line number by using #line.
 
 # Comparison of ctpg with boost::spirit::qi and Parser Combinator
 Like ctpg,
