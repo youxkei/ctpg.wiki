@@ -23,7 +23,7 @@ definition
 == PEG ==
 ```d
 definition <- typeName ident "=" choiceExp ";"
-typeName   <- [a-zA-Z_] ( [0-9a-zA-Z_,!] / arch / squareArch )*
+typeName   <- [a-zA-Z_] ( [0-9a-zA-Z_,!] / strLit_p / arch / squareArch )*
 ident      <- [a-zA-Z_] [0-9a-zA-Z_]*
 arch       <- "(" ( ^")" ( strLit_p / any ) )* ")"
 squareArch <- "[" ( ^"]" ( strLit_p / any ) )* "]"
