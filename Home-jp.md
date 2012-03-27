@@ -10,31 +10,20 @@ ctpgは、D言語でコンパイル時にパーサを生成する事ができる
 * コンパイル時に動作するので、新たなDSLを作る際に役立ちます。
 * #lineを使ってエラーメッセージの行数と実際の行数を合わせているため、エラーが出た場所が分かりやすいです。
 
-# Parser Combinatorやboost::spirit::qiとの比較
-ctpgと同様に、
+# boost::spirit::qiとの比較
+ctpgと同様に、[C++](http://ja.wikipedia.org/wiki/C%2B%2B)のboost::spirit::qiは再帰下降パーサを生成するパーサジェネレータです。
 
-* [C++](http://ja.wikipedia.org/wiki/C%2B%2B)のboost::spirit::qi
-* [Scala](http://ja.wikipedia.org/wiki/Scala)のParser Combinator
-
-は再帰下降パーサを生成するパーサジェネレータです。
-
-### ctpgとboost::spirit::qiの違い
 boost::spirit::qiはctpgと同様に、実行時にパーサを生成する必要がありませし、パース結果を変換することもできます。
 
-しかし、boost::spirit::qiで書かれたパーサはとても汚く、お世辞にも直感的とは言いづらいと思われます。
+しかし、boost::spirit::qiで書かれたパーサは、C++の文法の範囲内で書かれているので、それっぽく見えません。
 
-ctpgは、PEGに似たDSLを用意し、それを通してコンパイル時にパーサを生成するため、とても直感的です。
+ctpgは、PEGに似たDSLを用意し、それを通してコンパイル時にパーサを生成するため、とてもそれっぽいです。
 
 ctpgを使うとコンパイル時間は通常より遅くなりますが、それでもdmdのコンパイルは十分高速です。
 
-更に重要なことに、ctpgに生成されたパーサはコンパイル時に実行可能ですが、boost::spirit::qiはそうではありません。
+重要なことに、ctpgに生成されたパーサはコンパイル時に実行可能ですが、boost::spirit::qiはそうではありません。
 
-### ctpgとParser Combinatorの違い
-ctpgとParser Combinatorの最大の違いは、生成される段階だと思われます。
-
-Parser Combinatorは実行時に、関数が呼び出されるたびごとに生成されます。
-
-ctpgではコンパイル時に一度生成するだけ良く、コンパイル時にも実行時にも最生成する必要がありません。
+更に、boost::spirit::qiを使うことで出るエラーメッセージは分かりにくいことで有名ですが、ctpgは分かりやすいエラーメッセージを出してくれます。
 
 # 使い方
 * 適当にctpgを準備します。
