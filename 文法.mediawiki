@@ -69,30 +69,30 @@ convExp
 === 関連項目 ===
 [[ParserとCombinator#wiki-combinateChoice|combinateChoice]], [[文法#wiki-convExp|convExp]]
 
-= convExp =
-== PEG ==
+== convExp ==
+=== PEG ===
 ```d
 convExp <- seqExp ( ">>" func )*
 func    <- ( arch? brace ) / typeName
 brace   <- "{" ( ^"}" ( stringLit / any ) )* "}"
 ```
 
-== 生成されるソースコード ==
-=== funcがひとつ以上ある場合 ===
+=== 生成されるソースコード ===
+==== funcがひとつ以上ある場合 ====
 ```d
 combinateConvert!(seqExp, func, func, ...)
 ```
 
-=== funcがひとつもない場合 ===
+==== funcがひとつもない場合 ====
 ```d
 seqExp
 ```
 
-== その他 ==
+=== その他 ===
 funcには、
 
 * D言語のデリゲートリテラル（delegateやfunctionや型を括弧の前につけることは出来ません。括弧は省略できます。）
-* 関数名（テンプレート関数名は書けません。）
+* 関数名またはテンプレート関数名
 
 を書くことができます。
 
