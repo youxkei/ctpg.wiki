@@ -96,22 +96,22 @@ funcには、
 
 を書くことができます。
 
-== 関連項目 ==
+=== 関連項目 ===
 [[ParserCombinator#wiki-combinateConvert|combinateConvert]], [[文法#wiki-seqExp|seqExp]]
 
-= seqExp =
-== PEG ==
+== seqExp ==
+=== PEG ===
 ```d
 seqExp <- optionExp+
 ```
 
-== 生成されるソースコード ==
-=== optionExpがふたつ以上ある場合 ===
+=== 生成されるソースコード ===
+==== optionExpがふたつ以上ある場合 ====
 ```d
 combinateSequence!(optionExp, optionExp, ...)
 ```
 
-=== optionExpがひとつしかない場合 ===
+==== optionExpがひとつしかない場合 ====
 ```d
 optionExp
 ```
