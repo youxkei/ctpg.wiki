@@ -1,5 +1,1 @@
-# 言語選択 / Language selection
-
-[[日本語|home-jp]]
-
-[[English|home-en]]
+# 工事中です / Work In Progress
