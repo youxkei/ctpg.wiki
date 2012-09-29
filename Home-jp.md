@@ -22,9 +22,42 @@ mixin(generateParsers(q{
 ```
 という文法で定義し、この組み合わせでパーサを生成することができます。  
 この例では、"hoge"にマッチするパーサを定義したことになります。  
-これらのパーサはctpgに定義された、parse関数に渡すことによって、利用することができます。
+定義されたパーサは、ctpg内で定義されたparse関数にテンプレート引数として渡すことによって、利用することができます。
+```d
+import ctpg, std.algorithm, std.conv;
 
-# 
+mixin(generateParsers(q{
+    string hoge = "hoge";
+}));
+
+void main(){
+    auto result = parse!hoge("hoge");
+    // result.match には、hogeがマッチしたかどうかが代入される。
+    assert(result.match);
+    // result.value は、パーサが返した値が代入される。
+    assert(result.value == "hoge");
+    // 入力として、string以外にも文字型を要素型とするRangeを渡すことも出来る。
+    auto result2 = parse!hoge("hoge".map!(to!dchar)());
+    assert(result2.match);
+    assert(result2.value == "hoge");
+}
+```
+## 複数のパーサの定義
+以下のように、複数のパーサを定義することができます。
+```d
+import ctpg;
+
+mixin(generateParsers(q{
+    string hoge = "hoge";
+    string piyo = "piyo";
+}));
+
+void main(){
+    assert(parse!hoge("hoge") == "hoge");
+    assert(parse!piyo("piyo") == "piyo");
+}
+```
+## パーサの組み合わせ
 次に、簡単な電卓のパーサを生成してみましょう。
 ```d
 import ctpg;
