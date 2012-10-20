@@ -1,6 +1,7 @@
 # 概要
 ctpgとは、D言語によって書かれた、コンパイル時にパーサを生成する事ができるライブラリです。  
 Compile Time Parser Generatorの頭文字を取って、ctpgという名前になっています。
+Scalaの標準ライブラリのモジュールの一つである、パーサコンビネータと同じような事ができます。
 
 # 特徴
 ctpgの特徴は以下のとおりです。
@@ -34,7 +35,7 @@ void main(){
     auto result = parse!hoge("hoge");
     // result.match には、hogeがマッチしたかどうかが代入される。
     assert(result.match);
-    // result.value は、パーサが返した値が代入される。
+    // result.value には、パーサが返した値が代入される。
     assert(result.value == "hoge");
     // 入力として、string以外にも文字型を要素型とするRangeを渡すことも出来る。
     auto result2 = parse!hoge("hoge".map!(to!dchar)());
