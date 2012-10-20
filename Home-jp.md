@@ -1,6 +1,6 @@
 # 概要
 ctpgとは、D言語によって書かれた、コンパイル時にパーサを生成する事ができるライブラリです。  
-Compile Time Parser Generatorの頭文字を取って、ctpgという名前になっています。
+Compile Time Parser Generatorの頭文字を取って、ctpgという名前になっています。  
 Scalaの標準ライブラリのモジュールの一つである、パーサコンビネータと同じような事ができます。
 
 # 特徴
