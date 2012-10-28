@@ -1,3 +1,2 @@
-# 工事中です / Work In Progress
-
-工事中です / Work In Progress
+[[日本語|ctpgとは]]  
+English(Work In Progress)
