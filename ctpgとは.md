@@ -91,4 +91,3 @@ void main(){
     assert(parse!root("20 + 11 * ( 9 - 1 ) / 4").value == 42);
 }
 ```
-次の章では、この
