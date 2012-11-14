@@ -1,3 +1,3 @@
-[[日本語(Work In Progress)|ctpgとは]]  
+[[日本語(工事中)|ctpgとは]]  
   
 English(Work In Progress)
