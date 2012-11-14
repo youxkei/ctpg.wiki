@@ -1,14 +1,16 @@
-# 概要
 ctpgとは、D言語によって書かれた、コンパイル時にパーサを生成する事ができるライブラリです。  
 Compile Time Parser Generatorの頭文字を取って、ctpgという名前になっています。  
 ANTLRやYaccのようには動作せず、  
-Scalaの標準ライブラリのモジュールの一つである、パーサコンビネータと同じように動作します。
+Scalaの標準ライブラリのモジュールの一つである、パーサコンビネータと同じように動作します。  
+生成されるパーサは、[パックラットパーサ](http://ja.wikipedia.org/wiki/%E3%83%91%E3%83%83%E3%82%AF%E3%83%A9%E3%83%83%E3%83%88%E6%A7%8B%E6%96%87%E8%A7%A3%E6%9E%90)です。
 
 # 特徴
 ctpgの特徴は以下のとおりです。
 * 比較的シンプルな構文
 * 比較的わかりやすいエラーメッセージ
 * コンパイル時にパーサが生成される
+
+# 導入方法
 
 # 簡単な記法の紹介
 ## 一つのパーサの定義
@@ -40,7 +42,7 @@ void main(){
     assert(result.match);
     // result.value には、パーサが返した値が代入される。
     assert(result.value == "hoge");
-    // 入力として、string以外にも文字型を要素型とするRangeを渡すことも出来る。
+    // 入力として、string以外にも、wstringやdstring、文字型を要素型とするRangeも渡すことも出来る。
     auto result2 = parse!hoge("hoge".map!(to!dchar)());
     assert(result2.match);
     assert(result2.value == "hoge");
@@ -61,33 +63,9 @@ void main(){
     assert(parse!piyo("piyo") == "piyo");
 }
 ```
-## パーサの組み合わせ
-次に、簡単な電卓のパーサを生成してみましょう。
-```d
-import ctpg;
-import std.array: join;
-import std.conv: to;
-import std.stdio;
-
-mixin(generateParsers(q{
-    @default_skip(defaultSkip)
-
-    int root = addExp $;
-
-    int addExp =
-          mulExp !"+" addExp >> (lhs, rhs){ return lhs + rhs; }
-        / mulExp !"-" addExp >> (lhs, rhs){ return lhs - rhs; }
-        / mulExp;
-
-    int mulExp =
-          primary !"*" mulExp >> (lhs, rhs){ return lhs * rhs; }
-        / primary !"/" mulExp >> (lhs, rhs){ return lhs / rhs; }
-        / primary;
-
-    int primary = !"(" addExp !")" / [0-9]+ >> join >> to!int;
-}));
-
-void main(){
-    assert(parse!root("20 + 11 * ( 9 - 1 ) / 4").value == 42);
-}
-```
+## パーサを組み合わせる：連結
+## パーサを組み合わせる：変換
+## その他
+# チュートリアル
+# リファレンス
+# 既知のバグ
