@@ -42,10 +42,32 @@ void main(){
     assert(result.match);
     // result.value には、パーサが返した値が代入される。
     assert(result.value == "hoge");
-    // 入力として、string以外にも、wstringやdstring、文字型を要素型とするRangeも渡すことも出来る。
-    auto result2 = parse!hoge("hoge".map!(to!dchar)());
+}
+```
+入力として、stringだけでなく、wstringやdstring、文字型を要素とするForwardRangeを渡すこともできます。
+```d
+import ctpg, std.algorithm, std.conv;
+
+mixin(generateParsers(q{
+    string hoge = "hoge";
+}));
+
+void main(){
+    // wstring
+    auto result1 = parse!hoge("hoge"w);
+    assert(result1.match);
+    // 入力の型が何であっても、hogeはstringの結果を返す。
+    assert(result1.value == "hoge");
+
+    // dstring
+    auto result2 = parse!hoge("hoge"d);
     assert(result2.match);
     assert(result2.value == "hoge");
+
+    // ForwardRange!char
+    auto result3 = parse!hoge("hoge".map!(to!char));
+    assert(result3.match);
+    assert(result3.value == "hoge");
 }
 ```
 === 複数のパーサの定義 ===
