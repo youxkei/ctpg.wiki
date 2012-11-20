@@ -9,6 +9,7 @@ ctpgの特徴は以下のとおりです。
 * 比較的シンプルな構文
 * 比較的わかりやすいエラーメッセージ
 * コンパイル時にパーサが生成される
+* 生成されたパーサはコンパイル時に動作する
 
 == 導入方法 ==
 
@@ -86,6 +87,21 @@ void main(){
 }
 ```
 === パーサを組み合わせる：連結 ===
+以下のように、パーサを並べて書くと、それらを連結させることができます。<br />
+連結したパーサの型は、それぞれのパーサの型のタプルとなります。
+```d
+import ctpg;
+
+mixin(generateParsers(q{
+    Tuple!(string, string) hogepiyo = hoge piyo;
+    string hoge = "hoge";
+    string piyo = "piyo";
+}));
+
+void main(){
+    assert(parse!hogepiyo("hogepiyo") == tuple("hoge", "piyo"));
+}
+```
 === パーサを組み合わせる：変換 ===
 === その他 ===
 == チュートリアル ==
