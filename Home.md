@@ -1,3 +1,3 @@
-[[日本語(工事中)|ctpgとは]]  
+[[日本語(工事中)|コンパイル時パーサジェネレータ: ctpg]]  
   
 English(Work In Progress)
