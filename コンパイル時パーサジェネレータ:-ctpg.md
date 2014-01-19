@@ -28,7 +28,8 @@ ctpgは、D言語用の型付きパーサジェネレータライブラリです
 
 DUBについては、以下の記事が参考になります。
 
-[D言語でビルドツールDUBを用いて便利なライブラリをより簡単に利用する](http://qiita.com/yasei_no_otoko/items/2724eebab10f5cd0a02f)
+* [D言語でビルドツールDUBを用いて便利なライブラリをより簡単に利用する](http://qiita.com/yasei_no_otoko/items/2724eebab10f5cd0a02f)
+* [D言語のビルドツール DUB](http://qiita.com/kazoo04/items/a3dea6060eb28bd810fe)
 
 ##<a name="wiki-documentation"/>ドキュメント
 [[チュートリアル: 基本]]
