@@ -1,4 +1,4 @@
-ctpg is a typed parser generator library for D. Generated parser uses Recursive Descent Parsing.
+ctpg is a typed parser generator library for D. Generated parser do Recursive Descent Parsing.
 
 ##<a name="wiki-index"/>Table of Contents
 * [Table of Contents](#index)
