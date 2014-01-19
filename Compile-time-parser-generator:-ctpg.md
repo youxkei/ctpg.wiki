@@ -7,11 +7,11 @@ ctpg is a typed parser generator library for D. Generated parser do Recursive De
 * [Documentation](#documentation)
 
 ##<a name="wiki-feature"/>Feature
-* You have to use PEG-like DSL to define parser
-* You can generate parser at comple time and cannot at runtime
-* At runtime, Generated parser can memoize result of parsing
-* Generated parser can accept not only string, but also ForwardRange whose element type is character as input
-* ctpg will check the type of parsed result
+* You have to use PEG-like DSL to define a parser in ctpg.
+* You can generate a parser at compile time and cannot at runtime.
+* At runtime, A generated parser can memoize parsed result.
+* A generated parser can accept not only string, but also ForwardRange whose element type is character.
+* ctpg checks type of parsed result.
 
 ##<a name="wiki-installation"/>Installation
 You can easily install ctpg using [DUB](https://github.com/rejectedsoftware/dub). Add the following `dependencies` into your `package.json`.
