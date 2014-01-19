@@ -1,3 +1,3 @@
 [[コンパイル時パーサジェネレータ: ctpg]]  
   
-English(Work In Progress)
+Compile Time Parser Generator: ctpg(Work In Progress)
