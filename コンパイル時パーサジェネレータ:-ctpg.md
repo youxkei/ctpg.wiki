@@ -15,7 +15,7 @@ ctpgは、D言語用の型付きパーサジェネレータライブラリです
 * パーサの結果型がチェックされる
 
 ##<a name="wiki-installation"/>導入方法
-[DUB](https://github.com/rejectedsoftware/dub)を使うと簡単に導入できます。`package.json`に以下の`dependencies`を追加します。
+[DUB](https://github.com/rejectedsoftware/dub)を使うと簡単に導入できます。`package.json`に以下のような`dependencies`を追加します。
 
 ```json
 {
