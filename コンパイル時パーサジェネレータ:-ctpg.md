@@ -1,12 +1,12 @@
 ctpgは、D言語用の型付きパーサジェネレータライブラリです。生成されたパーサは再起下降構文解析を行います。
 
-##<a name="wiki-index"/>目次
+## <a name="wiki-index"/>目次
 * [目次](#index)
 * [特徴](#feature)
 * [導入方法](#installation)
 * [ドキュメント](#documentation)
 
-##<a name="wiki-feature"/>特徴
+## <a name="wiki-feature"/>特徴
 * PEGに似た、独自のDSLでパーサを定義する
 * コンパイル時にパーサを生成できる。裏を返すと、コンパイル時にしか生成できない
 * 生成されたパーサはコンパイル時にも実行時にも動作する
@@ -14,7 +14,7 @@ ctpgは、D言語用の型付きパーサジェネレータライブラリです
 * 生成されたパーサは、文字列だけでなく文字型を要素とするForwardRangeも入力として受け取れる
 * パーサの結果型がチェックされる
 
-##<a name="wiki-installation"/>導入方法
+## <a name="wiki-installation"/>導入方法
 [DUB](https://github.com/rejectedsoftware/dub)を使うと簡単に導入できます。その場合、`package.json`に以下のような`dependencies`を追加します。
 
 ```json
@@ -31,7 +31,7 @@ DUBについては、以下の記事が参考になります。
 * [D言語でビルドツールDUBを用いて便利なライブラリをより簡単に利用する](http://qiita.com/yasei_no_otoko/items/2724eebab10f5cd0a02f)
 * [D言語のビルドツール DUB](http://qiita.com/kazoo04/items/a3dea6060eb28bd810fe)
 
-##<a name="wiki-documentation"/>ドキュメント
+## <a name="wiki-documentation"/>ドキュメント
 [[チュートリアル: 基本]]
 
 [[チュートリアル: 四則演算式]]
